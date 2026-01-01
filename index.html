@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fajrush - Linktree</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        /* Header dan Profil */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #2c5364, #4a8da8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #fff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .profile-pic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        
+        .profile-name {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+            letter-spacing: 1.5px;
+            background: linear-gradient(45deg, #fff, #6ab7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .profile-bio {
+            font-size: 17px;
+            opacity: 0.9;
+            line-height: 1.6;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Teks Berjalan */
+        .marquee-container {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .marquee-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        .marquee-title {
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 15px;
+            color: #6ab7ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .marquee-title i {
+            margin-right: 12px;
+            font-size: 18px;
+        }
+        
+        .marquee {
+            height: 45px;
+            overflow: hidden;
+            position: relative;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .marquee-content {
+            display: flex;
+            height: 100%;
+            align-items: center;
+            animation: scroll 20s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .marquee-content span {
+            font-size: 20px;
+            font-weight: 700;
+            padding-right: 60px;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes scroll {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(-100%);
+            }
+        }
+        
+        /* Link Container */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .link-item {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 22px 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+        }
+        
+        .link-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .link-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 22px;
+            font-size: 25px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .instagram-icon {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+        
+        .socialbuzz-icon {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+        }
+        
+        .link-text {
+            flex-grow: 1;
+        }
+        
+        .link-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .link-desc {
+            font-size: 15px;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+        
+        .link-arrow {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .link-item:hover .link-arrow {
+            transform: translateX(5px);
+            color: #6ab7ff;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 0;
+            font-size: 14px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 500px;
+            margin-top: 20px;
+        }
+        
+        .footer p {
+            margin-bottom: 8px;
+        }
+        
+        /* Responsif */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+                max-width: 95%;
+            }
+            
+            .profile-pic {
+                width: 130px;
+                height: 130px;
+                font-size: 55px;
+            }
+            
+            .profile-name {
+                font-size: 30px;
+            }
+            
+            .profile-bio {
+                font-size: 16px;
+                padding: 0 10px;
+            }
+            
+            .marquee-container {
+                padding: 18px;
+                border-radius: 18px;
+            }
+            
+            .marquee-content span {
+                font-size: 18px;
+            }
+            
+            .link-item {
+                padding: 20px;
+                border-radius: 16px;
+            }
+            
+            .link-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+                margin-right: 18px;
+            }
+            
+            .link-title {
+                font-size: 20px;
+            }
+            
+            .link-desc {
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+                font-size: 50px;
+            }
+            
+            .profile-name {
+                font-size: 28px;
+            }
+            
+            .marquee-content span {
+                font-size: 16px;
+            }
+            
+            .link-item {
+                padding: 18px;
+            }
+            
+            .link-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+                margin-right: 15px;
+            }
+            
+            .link-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="profile-pic">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h1 class="profile-name">Fajrush</h1>
+            <p class="profile-bio">Selamat datang di halaman linktree saya. Temukan tautan penting di bawah ini.</p>
+        </div>
+        
+        <!-- Teks Berjalan 1 -->
+        <div class="marquee-container">
+            <div class="marquee-title">
+                <i class="fas fa-bullhorn"></i> Pesan Sambutan
+            </div>
+            <div class="marquee">
+                <div class="marquee-content">
+                    <span id="marquee-text-1">SELAMAT DATANG DI WEBSITE FAJRUSH</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Teks Berjalan 2 -->
+        <div class="marquee-container">
+            <div class="marquee-title">
+                <i class="fas fa-holiday"></i> Ucapan Hari Raya
+            </div>
+            <div class="marquee">
+                <div class="marquee-content">
+                    <span id="marquee-text-2">SELAMAT TAHUN BARU 2026 DAN SELAMAT NATAL 2025</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Link Container -->
+        <div class="links-container">
+            <a href="https://www.instagram.com/fajrush33" target="_blank" class="link-item">
+                <div class="link-icon instagram-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="link-text">
+                    <div class="link-title">Instagram</div>
+                    <div class="link-desc">Ikuti saya di Instagram untuk update terbaru</div>
+                </div>
+                <i class="fas fa-external-link-alt link-arrow"></i>
+            </a>
+            
+            <a href="https://sociabuzz.com/fajrush/tribe" target="_blank" class="link-item">
+                <div class="link-icon socialbuzz-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="link-text">
+                    <div class="link-title">Social Buzz Tribe</div>
+                    <div class="link-desc">Bergabung dengan tribe saya di Social Buzz</div>
+                </div>
+                <i class="fas fa-external-link-alt link-arrow"></i>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 Fajrush Linktree. Semua hak dilindungi.</p>
+            <p>Teks berjalan dapat diubah melalui Telegram Bot @fajrush_bot</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // API Bot Telegram
+            const BOT_TOKEN = "8289741611:AAFMju6iq3Znwf-m35KfeT-dZNTvfTwzWQ0";
+            const BOT_USERNAME = "@fajrush_bot";
+            
+            // Data teks berjalan
+            let marqueeText1 = "SELAMAT DATANG DI WEBSITE FAJRUSH";
+            let marqueeText2 = "SELAMAT TAHUN BARU 2026 DAN SELAMAT NATAL 2025";
+            
+            // Simpan teks di localStorage untuk persistensi
+            if (localStorage.getItem('marqueeText1')) {
+                marqueeText1 = localStorage.getItem('marqueeText1');
+            }
+            
+            if (localStorage.getItem('marqueeText2')) {
+                marqueeText2 = localStorage.getItem('marqueeText2');
+            }
+            
+            // Elemen teks berjalan
+            const marqueeElement1 = document.getElementById('marquee-text-1');
+            const marqueeElement2 = document.getElementById('marquee-text-2');
+            
+            // Set teks awal
+            marqueeElement1.textContent = marqueeText1;
+            marqueeElement2.textContent = marqueeText2;
+            
+            // Fungsi untuk update teks dengan animasi
+            function updateMarqueeText(marqueeNumber, newText) {
+                const targetElement = marqueeNumber === 1 ? marqueeElement1 : marqueeElement2;
+                
+                // Animasi fade out
+                targetElement.style.opacity = '0';
+                targetElement.style.transform = 'translateY(10px)';
+                
+                setTimeout(() => {
+                    // Update teks
+                    targetElement.textContent = newText;
+                    
+                    // Simpan ke localStorage
+                    if (marqueeNumber === 1) {
+                        localStorage.setItem('marqueeText1', newText);
+                    } else {
+                        localStorage.setItem('marqueeText2', newText);
+                    }
+                    
+                    // Animasi fade in
+                    targetElement.style.opacity = '1';
+                    targetElement.style.transform = 'translateY(0)';
+                    
+                    // Tambahkan efek visual feedback
+                    const container = targetElement.closest('.marquee-container');
+                    container.style.boxShadow = '0 15px 35px rgba(106, 183, 255, 0.2)';
+                    container.style.borderColor = 'rgba(106, 183, 255, 0.4)';
+                    
+                    setTimeout(() => {
+                        container.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.3)';
+                        container.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                    }, 1000);
+                    
+                }, 300);
+            }
+            
+            // Simulasi update dari Telegram Bot (untuk demo)
+            // Dalam implementasi nyata, ini akan dipanggil dari WebSocket atau API
+            function simulateBotUpdates() {
+                // Array pesan demo
+                const demoMessages1 = [
+                    "SELAMAT DATANG DI WEBSITE FAJRUSH",
+                    "WELCOME TO FAJRUSH WEBSITE",
+                    "SELAMAT DATANG DI LINKTREE FAJRUSH",
+                    "TERIMA KASIH TELAH MENGUNJUNGI",
+                    "HAI, SELAMAT DATANG DI SINI!",
+                    "SELAMAT MENJELAJAHI WEBSITE INI",
+                    "WEBSITE FAJRUSH - TEMUKAN LINK BERMANFAAT"
+                ];
+                
+                const demoMessages2 = [
+                    "SELAMAT TAHUN BARU 2026 DAN SELAMAT NATAL 2025",
+                    "HAPPY NEW YEAR 2026 AND MERRY CHRISTMAS 2025",
+                    "SELAMAT HARI RAYA NATAL DAN TAHUN BARU",
+                    "SEMOGA TAHUN 2026 MEMBAWA KEBERKAHAN",
+                    "MARI RAYAKAN NATAL 2025 & TAHUN BARU 2026",
+                    "UCAPAN NATAL & TAHUN BARU DARI FAJRUSH",
+                    "SELAMAT HARI RAYA DAN TAHUN BARU 2026"
+                ];
+                
+                // Update acak untuk demo (hanya jika tidak ada update manual)
+                setInterval(() => {
+                    // Cek jika teks masih default (belum pernah diupdate)
+                    const currentText1 = localStorage.getItem('marqueeText1');
+                    const currentText2 = localStorage.getItem('marqueeText2');
+                    
+                    // Hanya update jika masih teks default (untuk demo)
+                    const defaultText1 = "SELAMAT DATANG DI WEBSITE FAJRUSH";
+                    const defaultText2 = "SELAMAT TAHUN BARU 2026 DAN SELAMAT NATAL 2025";
+                    
+                    if (currentText1 === defaultText1 || currentText2 === defaultText2) {
+                        const randomIndex1 = Math.floor(Math.random() * demoMessages1.length);
+                        const randomIndex2 = Math.floor(Math.random() * demoMessages2.length);
+                        
+                        if (currentText1 === defaultText1) {
+                            updateMarqueeText(1, demoMessages1[randomIndex1]);
+                        }
+                        
+                        if (currentText2 === defaultText2) {
+                            updateMarqueeText(2, demoMessages2[randomIndex2]);
+                        }
+                    }
+                }, 45000); // Update setiap 45 detik jika masih default
+            }
+            
+            // Inisialisasi
+            function init() {
+                // Mulai simulasi update untuk demo
+                simulateBotUpdates();
+                
+                // Tampilkan info di console untuk debugging
+                console.log("=== LINKTREE FAJRUSH ===");
+                console.log("Bot Telegram:", BOT_USERNAME);
+                console.log("Token:", BOT_TOKEN);
+                console.log("Format perintah:");
+                console.log("1. /update teks1: [pesan baru]");
+                console.log("2. /update teks2: [pesan baru]");
+                console.log("========================");
+            }
+            
+            // Jalankan inisialisasi
+            init();
+            
+            // Ekspor fungsi update untuk digunakan dari eksternal (jika diintegrasikan dengan backend)
+            window.updateMarqueeText = updateMarqueeText;
+            
+            // Fungsi untuk handle update dari backend (jika ada)
+            window.handleBotUpdate = function(marqueeNumber, newText) {
+                updateMarqueeText(marqueeNumber, newText);
+                console.log(`Teks ${marqueeNumber} diupdate: ${newText}`);
+            };
+        });
+    </script>
+</body>
+</html>
